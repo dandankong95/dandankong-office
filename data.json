@@ -124,7 +124,8 @@
     { "date": "2026-12-07", "dateLabel": "12/07", "title": "셀럽톡 10,000P · 여수 유월드", "tone": "campaign" },
     { "date": "2026-12-09", "dateLabel": "12/09", "title": "포포몬 19,340원 입금", "tone": "money" },
     { "date": "2026-12-12", "dateLabel": "12/12", "title": "애드포스트 17,300원 입금", "tone": "money" },
-    { "date": "2026-12-21", "dateLabel": "12/21", "title": "서울오빠 10,057원 입금", "tone": "money" }
+    { "date": "2026-12-21", "dateLabel": "12/21", "title": "서울오빠 10,057원 입금", "tone": "money" },
+    { "date": "2027-01-15", "dateLabel": "01/15", "title": "세이브택스 원고료 10,000원 입금 (다음 달 · 1월)", "tone": "money" }
   ],
   "channels": [
     {
