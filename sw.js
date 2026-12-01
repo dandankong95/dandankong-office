@@ -1,13 +1,13 @@
 /* 단단콩 월 500 비서실 — 오프라인 캐시 (data.json 은 항상 최신 우선) */
-var CACHE = 'dd-office-v3';
+var CACHE = 'dd-office-v4';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './assets/gurumi-office.jpg',
-  './assets/hero-office.jpg',
+  './assets/dandankong-avatar.jpg',
+  './assets/dandankong-hero.jpg',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

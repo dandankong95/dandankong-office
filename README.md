@@ -19,8 +19,8 @@
 | `manifest.json` | 홈 화면 추가용 설정 (이름·아이콘·테마색) |
 | `sw.js` | 오프라인 캐시 (`data.json`·문서는 네트워크 우선) |
 | `icons/` | 앱 아이콘 192·512·maskable·180 |
-| `assets/gurumi-office.jpg` | 구름이 캐릭터 일러스트 (헤더 아바타) |
-| `assets/hero-office.jpg` | 홈 상단 히어로 배너 (파스텔 왼쪽 + 일러스트 오른쪽 합성) |
+| `assets/dandankong-avatar.jpg` | 단단콩 캐릭터 (헤더 원형 아바타, 얼굴 중심 크롭) |
+| `assets/dandankong-hero.jpg` | 홈 상단 히어로 배너 (왼쪽 흰 페이드 + 캐릭터 오른쪽) |
 
 ## 화면
 
