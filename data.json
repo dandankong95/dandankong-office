@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-01",
+  "asOfLabel": "2026년 12월 1일 화요일",
+  "asOfNote": "이 화면의 숫자는 2026-12-01 기준 실제 확인값이에요.",
+  "owner": {
+    "name": "단단콩",
+    "appName": "단단콩 월 500",
+    "appSubName": "비서실",
+    "greeting": "구름이의 비서실",
+    "character": "assets/gurumi-office.jpg",
+    "heroTitle": "12월, 500만 원을 향해",
+    "heroLines": [
+      "오늘 챙길 마감 6개만 끝내면 돼요.",
+      "제가 브리핑으로 매일 채워 드릴게요."
+    ]
+  },
+  "goal": {
+    "label": "12월 목표",
+    "amount": 5000000,
+    "confirmed": 47700,
+    "confirmedLabel": "입금 예정 확정",
+    "payouts": [
+      { "date": "2026-12-05", "dateLabel": "12/05", "name": "레뷰", "amount": 20000, "status": "입금 예정" },
+      { "date": "2026-12-12", "dateLabel": "12/12", "name": "애드포스트", "amount": 17300, "status": "입금 예정" },
+      { "date": "2026-12-21", "dateLabel": "12/21", "name": "서울오빠", "amount": 10400, "status": "입금 예정" }
+    ],
+    "pending": [
+      { "name": "엠도씨", "amount": 20000, "status": "미입금", "note": "문의 중" }
+    ],
+    "points": [
+      { "name": "링블", "value": "12,000P" },
+      { "name": "파블로", "value": "500P" }
+    ]
+  },
+  "today": {
+    "date": "2026-12-01",
+    "label": "12월 1일 (화)",
+    "items": [
+      { "id": "t1", "title": "트로픽선 코코넛워터", "tag": "D+1", "note": "임시저장 완료 · 발행만 누르면 돼요", "tone": "coral" },
+      { "id": "t2", "title": "라뷰티아카데미", "tag": "오늘 마감", "note": "6만 원 · 오늘 안에 마무리", "tone": "coral" },
+      { "id": "t3", "title": "티블 퍼센트로", "tag": "배송확인", "note": "배송 상태 확인하고 리뷰 예약", "tone": "mint" },
+      { "id": "t4", "title": "본블로그 30편 재제보", "tag": "10:15", "note": "검색 누락 재제보", "tone": "sky" },
+      { "id": "t5", "title": "구글 블로그 3편", "tag": "11:00", "note": "3편 올리면 누적 7편", "tone": "sky" },
+      { "id": "t6", "title": "유튜브 + 네이버 클립 자동 업로드", "tag": "12:00 · 19:00", "note": "4채널 숏츠 · 클립 동시 업로드", "tone": "lavender" }
+    ]
+  },
+  "upcoming": [
+    { "date": "2026-12-05", "dateLabel": "12/05", "title": "레뷰 20,000원 입금", "tone": "money" },
+    { "date": "2026-12-07", "dateLabel": "12/07", "title": "셀럽톡 10,000P · 여수 유월드", "tone": "campaign" },
+    { "date": "2026-12-12", "dateLabel": "12/12", "title": "애드포스트 17,300원 입금", "tone": "money" },
+    { "date": "2026-12-21", "dateLabel": "12/21", "title": "서울오빠 10,400원 입금", "tone": "money" }
+  ],
+  "channels": [
+    {
+      "id": "youtube",
+      "icon": "▶",
+      "tint": "coral",
+      "name": "유튜브 4채널",
+      "summary": "매일 12:00 · 19:00 자동 업로드",
+      "count": "4채널",
+      "detailTitle": "유튜브 4채널",
+      "detailLead": "숏츠를 매일 12시·19시에 자동으로 올리고 있어요. 채널마다 캐릭터와 톤을 나눠 뒀어요.",
+      "rows": [
+        { "name": "보리랑치즈", "value": "@gwansimeopnyang", "note": "실사 견 · 치즈태비 일상" },
+        { "name": "똥머리 사연소", "value": "@ddongmeori.sayeon", "note": "동글 모찌 캐릭터 사연툰" },
+        { "name": "밤담 | 밤이 담긴 노래", "value": "@nightsong_bam", "note": "AI 음악 채널" },
+        { "name": "10초 꿀템 검증소", "value": "@10sec_item", "note": "리뷰 숏폼 · 메디힐 1·2탄" }
+      ],
+      "footnote": "업로드는 매일 12:00 · 19:00 두 번, 예약 업로드로 걸어 둬요."
+    },
+    {
+      "id": "clip",
+      "icon": "◍",
+      "tint": "mint",
+      "name": "네이버 클립",
+      "summary": "매일 12:00 · 19:00 동시 업로드",
+      "count": "매일 2회",
+      "detailTitle": "네이버 클립",
+      "detailLead": "블로그 포스팅과 쇼츠를 같은 시간에 함께 올리는 루틴이에요.",
+      "rows": [
+        { "name": "업로드 시간", "value": "12:00 / 19:00", "note": "하루 2회" },
+        { "name": "같이 올라가는 것", "value": "블로그 포스팅 + 쇼츠", "note": "본블로그 기준" },
+        { "name": "연결 채널", "value": "네이버 블로그 · 클립", "note": "유튜브 숏츠와 동일 소스" }
+      ],
+      "footnote": "12:00 · 19:00 알림이 오면 발행 버튼만 확인해 주세요."
+    },
+    {
+      "id": "blog",
+      "icon": "✎",
+      "tint": "sky",
+      "name": "블로그 3종",
+      "summary": "본블로그 · 부블로그 · 구글 블로그",
+      "count": "3개",
+      "detailTitle": "블로그 3종",
+      "detailLead": "본블로그는 검색 노출 회복이 숙제, 부블로그는 임시저장까지만, 구글 블로그는 오늘 3편이에요.",
+      "rows": [
+        { "name": "본블로그 · 단단콩의 취향기록", "value": "lovely_951012", "note": "30편 재제보 10:15" },
+        { "name": "부블로그 · 단단한 일상 꿀머니", "value": "honeydandan", "note": "임시저장까지만 · 발행은 직접" },
+        { "name": "구글 블로그 · 단단한 생활꿀팁", "value": "dandantips", "note": "오늘 3편 → 누적 7편" }
+      ],
+      "footnote": "하루 1건 · 제목 40자 미만 · 특수문자 0 개 규칙은 그대로 지켜요."
+    },
+    {
+      "id": "campaign",
+      "icon": "★",
+      "tint": "lavender",
+      "name": "체험단 · 기자단",
+      "summary": "리뷰플로우 할 일 21건",
+      "count": "21건",
+      "detailTitle": "체험단 · 기자단",
+      "detailLead": "리뷰플로우에 쌓인 할 일 21건부터 정리하고, 12/07 두 건이 겹쳐요.",
+      "rows": [
+        { "name": "리뷰플로우 할 일", "value": "21건", "note": "오늘 코코넛워터 D+1 마감" },
+        { "name": "여수 유월드", "value": "12/07", "note": "방문형 · 일정 확인" },
+        { "name": "셀럽톡", "value": "10,000P · 12/07", "note": "포인트 지급 건" },
+        { "name": "라뷰티아카데미", "value": "6만 원 · 오늘 마감", "note": "오늘 안에 마무리" }
+      ],
+      "footnote": "레뷰·리뷰플레이스·티블·디너의여왕은 다른 곳에서 진행 중이라 제가 신청하지 않아요."
+    },
+    {
+      "id": "kmong",
+      "icon": "◈",
+      "tint": "amber",
+      "name": "크몽",
+      "summary": "원고대행 심사중 · 스토리북 대기중",
+      "count": "2건",
+      "detailTitle": "크몽",
+      "detailLead": "원고 대행 두 건이 심사·대기 상태예요. 결과가 나오면 바로 알려 드릴게요.",
+      "rows": [
+        { "name": "원고대행", "value": "#884793", "note": "심사중", "badge": "심사중" },
+        { "name": "스토리북", "value": "#884359", "note": "대기중", "badge": "대기중" }
+      ],
+      "footnote": "승인되면 작업 순서를 잡아서 알려 드려요."
+    },
+    {
+      "id": "affiliate",
+      "icon": "⌂",
+      "tint": "rose",
+      "name": "제휴 · 스톡 · 큐레이터",
+      "summary": "쇼핑커넥트 85개 · 오늘의집",
+      "count": "6곳",
+      "detailTitle": "제휴 · 스톡 · 큐레이터",
+      "detailLead": "제휴 수익은 아직 0원이에요. 링크가 깔린 곳부터 하나씩 성과를 만들어요.",
+      "rows": [
+        { "name": "오늘의집 큐레이터", "value": "단단콩홈", "note": "3% 리워드" },
+        { "name": "쇼핑커넥트", "value": "85개", "note": "제휴 상품" },
+        { "name": "올리브영", "value": "링크 등록", "note": "인포크 링크 연결" },
+        { "name": "미리캔버스", "value": "스톡 12종", "note": "정산 정보 등록 완료" },
+        { "name": "어도비 스톡", "value": "4종", "note": "12/07 정산·W-8BEN" },
+        { "name": "OGQ 스티커", "value": "똥머리모찌 24종", "note": "판매 등록 · 심사 대기" }
+      ],
+      "footnote": "제휴 수익은 아직 0원이라, 이번 달은 링크 노출부터 늘려요."
+    }
+  ]
+}

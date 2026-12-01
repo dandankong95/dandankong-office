@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>단단콩 월 500 비서실</title>
+<meta name="description" content="단단콩님의 12월 수익·마감을 한 화면에. 구름이의 비서실.">
+<meta name="theme-color" content="#EAF6FF">
+<meta name="color-scheme" content="light">
+
+<!-- 홈 화면에 추가 (안드로이드) -->
+<meta name="mobile-web-app-capable" content="yes">
+<!-- 홈 화면에 추가 (아이폰) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="월500 비서실">
+<meta name="application-name" content="월500 비서실">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="avatar" src="assets/gurumi-office.jpg" alt="구름이">
+      <div class="brand-text">
+        <p class="kicker" id="brandKicker">구름이의 비서실</p>
+        <h1 id="brandTitle">단단콩 월 500</h1>
+      </div>
+    </div>
+    <button class="ghost-btn" id="installBtn" type="button" aria-label="홈 화면에 추가하는 방법">＋</button>
+  </header>
+
+  <main id="main" class="main">
+    <section class="view" id="view-home" data-view="home" aria-label="홈"></section>
+    <section class="view" id="view-money" data-view="money" aria-label="수익·정산" hidden></section>
+    <section class="view" id="view-todo" data-view="todo" aria-label="할 일·마감" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="주요 화면">
+    <button class="tab is-active" id="tab-home" data-tab="home" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.2 1.2 0 0 1-1.2 1.2h-4.1v-5.3H9.3v5.3H5.2A1.2 1.2 0 0 1 4 19z"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="tab" id="tab-money" data-tab="money" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A2.2 2.2 0 0 1 6.2 5h11.6A2.2 2.2 0 0 1 20 7.2v9.6A2.2 2.2 0 0 1 17.8 19H6.2A2.2 2.2 0 0 1 4 16.8zm3.1 2.1h3.2l1.7 2.2 1.7-2.2h3.2l-2.6 3.3 2.6 3.3h-3.2L12 13.7l-1.7 2.2H7.1l2.6-3.3z"/></svg>
+      <span>수익·정산</span>
+    </button>
+    <button class="tab" id="tab-todo" data-tab="todo" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zm-1 11.6 5-5-1.5-1.5-3.5 3.5-1.8-1.8L7.7 12z"/></svg>
+      <span>할 일·마감</span>
+    </button>
+  </nav>
+
+  <div class="sheet-backdrop" id="backdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="grabber"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
