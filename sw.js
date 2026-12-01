@@ -1,5 +1,5 @@
 /* 단단콩 월 500 비서실 — 오프라인 캐시 (data.json 은 항상 최신 우선) */
-var CACHE = 'dd-office-v1';
+var CACHE = 'dd-office-v2';
 var SHELL = [
   './',
   './index.html',
@@ -7,8 +7,11 @@ var SHELL = [
   './app.js',
   './manifest.json',
   './assets/gurumi-office.jpg',
+  './assets/hero-office.jpg',
+  './icons/icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -29,6 +32,18 @@ self.addEventListener('fetch', function (e) {
 
   // 데이터는 네트워크 우선, 실패하면 캐시
   if (url.pathname.endsWith('/data.json')) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () { return caches.match(req); })
+    );
+    return;
+  }
+
+  // 문서·스타일·스크립트는 네트워크 우선(새 디자인 즉시 반영), 실패하면 캐시
+  if (/\.(html|css|js)$/.test(url.pathname) || url.pathname.endsWith('/')) {
     e.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();

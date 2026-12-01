@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>단단콩 월 500 비서실</title>
-<meta name="description" content="단단콩님의 12월 수익·마감을 한 화면에. 구름이의 비서실.">
-<meta name="theme-color" content="#EAF6FF">
+<meta name="description" content="단단콩님의 12월 수익·마감을 채널별 카드로 한 화면에. 구름이의 비서실.">
+<meta name="theme-color" content="#F5EDFF">
 <meta name="color-scheme" content="light">
 
 <!-- 홈 화면에 추가 (안드로이드) -->
@@ -23,15 +23,22 @@
 </head>
 <body>
 <div class="app">
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <img class="avatar" src="assets/gurumi-office.jpg" alt="구름이">
       <div class="brand-text">
         <p class="kicker" id="brandKicker">구름이의 비서실</p>
-        <h1 id="brandTitle">단단콩 월 500</h1>
+        <h1 id="brandTitle">단단콩 월 500 <span>비서실</span></h1>
       </div>
     </div>
-    <button class="ghost-btn" id="installBtn" type="button" aria-label="홈 화면에 추가하는 방법">＋</button>
+    <button class="add-btn" id="installBtn" type="button" aria-label="홈 화면에 추가하는 방법">＋</button>
   </header>
 
   <main id="main" class="main">
@@ -40,17 +47,17 @@
     <section class="view" id="view-todo" data-view="todo" aria-label="할 일·마감" hidden></section>
   </main>
 
-  <nav class="tabbar" aria-label="주요 화면">
-    <button class="tab is-active" id="tab-home" data-tab="home" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.9 12 4.4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.4H9v5.4H5.5A1.5 1.5 0 0 1 4 19z"/></svg>
+  <nav class="dock" aria-label="주요 화면">
+    <button class="tab is-active" id="tab-home" data-tab="home" type="button" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.9 12 4.4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.4H9v5.4H5.5A1.5 1.5 0 0 1 4 19z"/></svg>
       <span>홈</span>
     </button>
-    <button class="tab" id="tab-money" data-tab="money" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="6.4" width="17.2" height="12.2" rx="3.4"/><path d="M3.4 10.4h17.2"/><path d="M15.6 14.6h1.9"/></svg>
+    <button class="tab" id="tab-money" data-tab="money" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="6.4" width="17.2" height="12.2" rx="3.4"/><path d="M3.4 10.4h17.2"/><path d="M15.6 14.6h1.9"/></svg>
       <span>수익·정산</span>
     </button>
-    <button class="tab" id="tab-todo" data-tab="todo" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="m8.4 12.2 2.5 2.5 4.7-5.1"/></svg>
+    <button class="tab" id="tab-todo" data-tab="todo" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="m8.4 12.2 2.5 2.5 4.7-5.1"/></svg>
       <span>할 일·마감</span>
     </button>
   </nav>

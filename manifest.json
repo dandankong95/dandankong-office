@@ -1,15 +1,15 @@
 {
   "name": "단단콩 월 500 비서실",
   "short_name": "월500 비서실",
-  "description": "단단콩님의 12월 수익·마감을 한 화면에 보는 비서실",
+  "description": "단단콩님의 12월 수익·마감을 채널별 카드로 한 화면에 보는 비서실",
   "id": "/dandankong-office/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#EAF6FF",
-  "theme_color": "#EAF6FF",
+  "background_color": "#FDEEF3",
+  "theme_color": "#F5EDFF",
   "lang": "ko",
   "dir": "ltr",
   "icons": [
