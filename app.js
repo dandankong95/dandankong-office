@@ -7,6 +7,7 @@
   var DATA_URL = 'data.json';
   var CHECK_KEY = 'dd-office-checks-v2';
   var LEDGER_KEY = 'dd-office-ledger-v1';   // 가계부는 이 브라우저에만 저장 (서버·저장소에 안 올라감)
+  var ldStore = { deleted: {}, syncedAt: 0 };  // 한 번 지운 정산은 다시 담지 않도록 기억
   var won = new Intl.NumberFormat('ko-KR');
   var state = { data: null, tab: 'home', checked: {}, ledger: null };
 
@@ -194,7 +195,11 @@
   }
 
   function nextPillHtml() {
-    var p = (state.data.goal.payouts || [])[0];
+    var list = (state.data.goal.payouts || []).slice();
+    var today = todayISO();
+    var soon = list.filter(function (p) { return String(p.date).slice(0, 10) >= today; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var p = soon[0] || list[0];
     if (!p) return '';
     var dd = dday(p.date);
     return '<div class="nextpill">' +
@@ -227,10 +232,27 @@
   }
 
   /* ── 수익·정산 ── */
+  function payoutRow(p) {
+    var dd = dday(p.date);
+    return '<div class="row">' +
+      '<div class="row-date">' + esc(p.dateLabel) + '</div>' +
+      '<div class="row-main">' +
+        '<div class="row-name">' + esc(p.name) + '</div>' +
+        '<div class="row-note">' + esc(p.status) + ' · <span class="dday ' + dd.cls + '">' + esc(dd.label) + '</span></div>' +
+      '</div>' +
+      '<div class="row-amount">' + money(p.amount) + '원</div>' +
+    '</div>';
+  }
+
   function renderMoney() {
     var d = state.data;
     var g = d.goal;
     var pointsTotal = g.points.reduce(function (a, p) { return a + num(p.value); }, 0);
+    var curMonth = String(g.month || (d.asOf || '')).slice(0, 7);
+    var curPayouts = (g.payouts || []).filter(function (p) { return String(p.date).slice(0, 7) === curMonth; });
+    var laterPayouts = (g.payouts || []).filter(function (p) { return String(p.date).slice(0, 7) !== curMonth; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var laterSum = laterPayouts.reduce(function (a, p) { return a + Number(p.amount || 0); }, 0);
 
     var html = '';
     html += '<div class="card money-head">' +
@@ -246,17 +268,15 @@
       '</div>';
 
     html += '<div class="sec-head"><h2>입금 예정</h2><span class="sec-all">' + money(g.confirmed) + '원</span></div>';
-    html += '<div class="card" style="margin-bottom:12px">' + g.payouts.map(function (p) {
-      var dd = dday(p.date);
-      return '<div class="row">' +
-        '<div class="row-date">' + esc(p.dateLabel) + '</div>' +
-        '<div class="row-main">' +
-          '<div class="row-name">' + esc(p.name) + '</div>' +
-          '<div class="row-note">' + esc(p.status) + ' · <span class="dday ' + dd.cls + '">' + esc(dd.label) + '</span></div>' +
-        '</div>' +
-        '<div class="row-amount">' + money(p.amount) + '원</div>' +
-      '</div>';
-    }).join('') + '</div>';
+    html += '<div class="card" style="margin-bottom:12px">' + (curPayouts.length
+      ? curPayouts.map(payoutRow).join('')
+      : '<p class="empty">이번 달 입금 예정이 없어요.</p>') + '</div>';
+
+    if (laterPayouts.length) {
+      html += '<div class="sec-head"><h2>다음 달 입금</h2><span class="sec-all">' + money(laterSum) + '원</span></div>';
+      html += '<div class="card" style="margin-bottom:12px">' + laterPayouts.map(payoutRow).join('') + '</div>' +
+        '<p class="footnote" style="margin:-4px 0 12px">다음 달 입금은 <b>가계부의 그 달 탭</b>에 함께 담겨 있어요.</p>';
+    }
 
     html += '<div class="sec-head"><h2>미입금 · 문의 중</h2></div>';
     html += '<div class="card">' + (g.pending.length ? g.pending.map(function (p) {
@@ -361,6 +381,7 @@
       cat: ldCat(type, e.cat).id,
       amount: amount,
       memo: String(e.memo || '').slice(0, 60),
+      src: e.src === 'settle' ? 'settle' : '',
       ts: Number(e.ts) || 0
     };
   }
@@ -370,12 +391,16 @@
       var raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || 'null');
       var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.entries) ? raw.entries : []);
       list.forEach(function (e) { var n = ldNorm(e); if (n) out.push(n); });
+      if (raw && raw.sync && typeof raw.sync === 'object') {
+        if (raw.sync.deleted && typeof raw.sync.deleted === 'object') ldStore.deleted = raw.sync.deleted;
+        ldStore.syncedAt = Number(raw.sync.syncedAt) || 0;
+      }
     } catch (e) {}
     return out;
   }
   function ldSave() {
     try {
-      localStorage.setItem(LEDGER_KEY, JSON.stringify({ version: 1, entries: state.ledger.entries }));
+      localStorage.setItem(LEDGER_KEY, JSON.stringify({ version: 2, entries: state.ledger.entries, sync: ldStore }));
     } catch (e) { toast('저장 공간이 부족해서 기록을 담지 못했어요'); }
   }
   function ldDraft() {
@@ -388,6 +413,83 @@
     var inc = 0, exp = 0;
     list.forEach(function (e) { if (e.type === 'income') inc += e.amount; else exp += e.amount; });
     return { inc: inc, exp: exp, bal: inc - exp };
+  }
+
+  /* ── data.json 입금 내역 → 가계부 '정산' 수입 ── */
+  function ldSettleList() {
+    var g = (state.data && state.data.goal) || {};
+    return (g.payouts || []).filter(function (p) {
+      return p && p.id && /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || '').slice(0, 10)) && Number(p.amount) > 0;
+    }).map(function (p) {
+      var date = String(p.date).slice(0, 10);
+      var label = String(p.dateLabel || (date.slice(5, 7) + '/' + date.slice(8, 10))).replace(/-/g, '/');
+      var done = /입금\s*완료/.test(String(p.status || ''));
+      return {
+        id: String(p.id),
+        date: date,
+        amount: Number(p.amount),
+        memo: String(p.name || '정산') + ' (' + label + ' ' + (done ? '입금완료' : '입금예정') + ')'
+      };
+    });
+  }
+  function ldTimeLabel(ts) {
+    if (!ts) return '';
+    var d = new Date(Number(ts));
+    var p2 = function (n) { return ('0' + n).slice(-2); };
+    return (d.getMonth() + 1) + '/' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  // 고정 id 로 맞추기만 해요 — 지운 항목(ldStore.deleted)은 다시 담지 않아요.
+  function ldSyncSettlements(silent) {
+    if (!state.ledger) return 0;
+    if (!state.data) {
+      if (!silent) toast('비서실 데이터를 아직 불러오지 못했어요');
+      return 0;
+    }
+    var list = ldSettleList();
+    if (!list.length) {
+      if (!silent) toast('불러올 정산 내역이 없어요');
+      return 0;
+    }
+    var byId = {};
+    state.ledger.entries.forEach(function (e) { byId[e.id] = e; });
+    var added = 0, updated = 0, skipped = 0;
+    list.forEach(function (s, i) {
+      if (ldStore.deleted[s.id]) { skipped++; return; }
+      var ex = byId[s.id];
+      if (ex) {
+        if (ex.amount !== s.amount || ex.date !== s.date || ex.memo !== s.memo) {
+          ex.amount = s.amount;
+          ex.date = s.date;
+          ex.memo = s.memo;
+          ex.type = 'income';
+          ex.cat = 'settle';
+          ex.src = 'settle';
+          updated++;
+        }
+        return;
+      }
+      state.ledger.entries.push({
+        id: s.id,
+        date: s.date,
+        type: 'income',
+        cat: 'settle',
+        amount: s.amount,
+        memo: s.memo,
+        src: 'settle',
+        ts: Date.now() + i
+      });
+      added++;
+    });
+    ldStore.syncedAt = Date.now();
+    ldSave();
+    if (added || updated) renderLedger();
+    if (!silent) {
+      var msg = [];
+      if (added) msg.push(added + '건 추가');
+      if (updated) msg.push(updated + '건 갱신');
+      toast(msg.length ? '정산 내역 ' + msg.join(' · ') + ' 완료' : (skipped === list.length ? '지워 둔 정산만 있어서 그대로 뒀어요' : '정산 내역이 이미 최신이에요'));
+    }
+    return added + updated;
   }
 
   function ldRow(e) {
@@ -438,6 +540,21 @@
           '<div>지출 합계<b>' + money(t.exp) + '원</b></div>' +
           '<div>잔액<b>' + money(t.bal) + '원</b></div>' +
         '</div>' +
+      '</div>';
+
+    var settles = ldSettleList();
+    var goneCount = Object.keys(ldStore.deleted || {}).length;
+    html += '<div class="card ld-sync">' +
+        '<div class="ld-sync-head">' +
+          '<span class="ld-sync-ic">🧾</span>' +
+          '<div class="ld-sync-txt">' +
+            '<b>정산 내역</b>' +
+            '<span>' + (state.data ? 'data.json 입금 내역 ' + settles.length + '건과 맞춰 둬요' : '비서실 데이터를 불러오는 중이에요') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="ld-sync-btn" type="button" data-ld="settle-sync">정산 내역 동기화</button>' +
+        (goneCount ? '<button class="ld-sync-undo" type="button" data-ld="settle-restore">지운 정산 ' + goneCount + '건 다시 담기</button>' : '') +
+        '<p class="ld-sync-when">' + (ldStore.syncedAt ? '마지막 동기화 ' + esc(ldTimeLabel(ldStore.syncedAt)) + ' · ' : '') + '지운 정산은 다시 담지 않아요</p>' +
       '</div>';
 
     html += '<form class="card ld-form" id="ldForm" autocomplete="off">' +
@@ -536,12 +653,16 @@
   }
 
   function ldDelete(id) {
+    var target = null;
+    state.ledger.entries.forEach(function (e) { if (e.id === id) target = e; });
     var before = state.ledger.entries.length;
     state.ledger.entries = state.ledger.entries.filter(function (e) { return e.id !== id; });
     if (state.ledger.entries.length === before) return;
+    var settled = !!(target && (target.src === 'settle' || /^settle-/.test(target.id)));
+    if (settled) ldStore.deleted[id] = 1;   // 자동 동기화로 되살아나지 않게 기록
     ldSave();
     renderLedger();
-    toast('기록을 지웠어요');
+    toast(settled ? '정산 기록을 지웠어요 · 다시 담지 않아요' : '기록을 지웠어요');
   }
 
   function ldMove(delta) {
@@ -676,6 +797,7 @@
     renderHome();
     renderMoney();
     renderTodo();
+    try { ldSyncSettlements(true); } catch (e) { console.error('ledger sync', e); }
     try { renderLedger(); } catch (e) { console.error('ledger render', e); }
     setTab(state.tab);
   }
@@ -703,6 +825,13 @@
     if (t.hasAttribute('data-ld')) {
       var act = t.getAttribute('data-ld');
       if (act === 'export') { ldExport(); return; }
+      if (act === 'settle-sync') { ldSyncSettlements(false); return; }
+      if (act === 'settle-restore') {
+        if (!Object.keys(ldStore.deleted || {}).length) { toast('되살릴 정산이 없어요'); return; }
+        ldStore.deleted = {};
+        ldSyncSettlements(false);
+        return;
+      }
       if (act === 'import') {
         var fp = document.getElementById('ldFile');
         if (fp) fp.click();

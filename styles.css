@@ -595,6 +595,33 @@ img{max-width:100%}
 .ld-tools button:active{transform:scale(.98);color:#7C55DB}
 .ld-tools .footnote{flex:1 0 100%;margin:0;font-size:9px}
 
+/* 정산 내역 동기화 카드 */
+.ld-sync{
+  padding:12px 14px 11px;
+  border:1px solid rgba(157,123,255,.24);
+  background:linear-gradient(180deg,#FBF7FF 0%,#FFFFFF 66%);
+}
+.ld-sync-head{display:flex;align-items:center;gap:9px}
+.ld-sync-ic{
+  width:30px;height:30px;flex:none;border-radius:11px;display:grid;place-items:center;
+  font-size:14px;background:rgba(157,123,255,.13);
+}
+.ld-sync-txt{flex:1;min-width:0}
+.ld-sync-txt b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.ld-sync-txt span{display:block;margin-top:1px;font-size:9.4px;font-weight:700;color:var(--sub);letter-spacing:-.02em;line-height:1.45}
+.ld-sync-btn{
+  width:100%;margin-top:10px;padding:10px;
+  border-radius:13px;background:#fff;border:1px solid rgba(157,123,255,.34);
+  font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:#7C55DB;
+}
+.ld-sync-btn:active{transform:scale(.99);background:#FAF6FF}
+.ld-sync-when{margin:8px 0 0;text-align:center;font-size:8.8px;font-weight:700;color:var(--faint);letter-spacing:-.01em}
+.ld-sync-undo{
+  display:block;margin:7px auto 0;padding:4px 6px;
+  background:none;border:0;cursor:pointer;
+  font-size:8.8px;font-weight:800;color:#7C55DB;letter-spacing:-.01em;text-decoration:underline;
+}
+
 .toast{
   position:absolute;left:50%;z-index:60;
   bottom:calc(92px + env(safe-area-inset-bottom));

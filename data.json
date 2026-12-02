@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "asOf": "2026-12-02",
   "asOfLabel": "12월 2일 수요일",
   "asOfNote": "이 화면의 숫자는 2026-12-02 10:40 기준 실제 확인값이에요.",
@@ -22,16 +22,18 @@
   },
   "goal": {
     "label": "12월 목표",
+    "month": "2026-12",
     "amount": 5000000,
     "confirmed": 95707,
     "confirmedLabel": "12월 입금 확정",
     "payouts": [
-      { "date": "2026-12-05", "dateLabel": "12/05", "name": "레뷰", "amount": 20000, "status": "입금 예정" },
-      { "date": "2026-12-09", "dateLabel": "12/09", "name": "포포몬", "amount": 19340, "status": "입금 예정" },
-      { "date": "2026-12-09", "dateLabel": "12/09", "name": "리뷰플레이스", "amount": 9670, "status": "입금 예정 · 10,000P 환급 신청 (3.3% 공제)" },
-      { "date": "2026-12-12", "dateLabel": "12/12", "name": "애드포스트", "amount": 17300, "status": "입금 예정" },
-      { "date": "2026-12-21", "dateLabel": "12/21", "name": "서울오빠", "amount": 10057, "status": "입금 예정 · 10,400P 환급 신청" },
-      { "date": "2026-12-01", "dateLabel": "12/01", "name": "엠도씨 원고료", "amount": 19340, "status": "입금 완료 · 20,000원에서 3.3% 공제" }
+      { "id": "settle-2026-12-05-revu", "date": "2026-12-05", "dateLabel": "12/05", "name": "레뷰", "amount": 20000, "status": "입금 예정" },
+      { "id": "settle-2026-12-09-popomon", "date": "2026-12-09", "dateLabel": "12/09", "name": "포포몬", "amount": 19340, "status": "입금 예정" },
+      { "id": "settle-2026-12-09-reviewplace", "date": "2026-12-09", "dateLabel": "12/09", "name": "리뷰플레이스", "amount": 9670, "status": "입금 예정 · 10,000P 환급 신청 (3.3% 공제)" },
+      { "id": "settle-2026-12-12-adpost", "date": "2026-12-12", "dateLabel": "12/12", "name": "애드포스트", "amount": 17300, "status": "입금 예정" },
+      { "id": "settle-2026-12-21-seoulobba", "date": "2026-12-21", "dateLabel": "12/21", "name": "서울오빠", "amount": 10057, "status": "입금 예정 · 10,400P 환급 신청" },
+      { "id": "settle-2026-12-01-mdoc", "date": "2026-12-01", "dateLabel": "12/01", "name": "엠도씨 원고료", "amount": 19340, "status": "입금 완료 · 20,000원에서 3.3% 공제" },
+      { "id": "settle-2027-01-15-savetax", "date": "2027-01-15", "dateLabel": "01/15", "name": "세이브택스 원고료", "amount": 10000, "status": "입금 예정 · 1월" }
     ],
     "pending": [],
     "points": [
