@@ -37,7 +37,7 @@ self.addEventListener('fetch', function (e) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return res;
-      }).catch(function () { return caches.match(req); })
+      }).catch(function () { return caches.match(req, { ignoreSearch: true }); })
     );
     return;
   }
@@ -49,11 +49,11 @@ self.addEventListener('fetch', function (e) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return res;
-      }).catch(function () { return caches.match(req); })
+      }).catch(function () { return caches.match(req, { ignoreSearch: true }); })
     );
     return;
   }
 
   // 나머지는 캐시 우선
-  e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || fetch(req); }));
 });

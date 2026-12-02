@@ -656,6 +656,7 @@
 
   /* ── 탭 ── */
   function setTab(tab) {
+    if (!el[tab]) tab = 'home';   // 화면과 스크립트 버전이 잠시 엇갈려도 빈 화면이 되지 않게
     state.tab = tab;
     ['home', 'money', 'todo', 'ledger'].forEach(function (k) {
       var view = el[k];
