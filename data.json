@@ -23,11 +23,12 @@
   "goal": {
     "label": "12월 목표",
     "amount": 5000000,
-    "confirmed": 86037,
+    "confirmed": 95707,
     "confirmedLabel": "12월 입금 확정",
     "payouts": [
       { "date": "2026-12-05", "dateLabel": "12/05", "name": "레뷰", "amount": 20000, "status": "입금 예정" },
       { "date": "2026-12-09", "dateLabel": "12/09", "name": "포포몬", "amount": 19340, "status": "입금 예정" },
+      { "date": "2026-12-09", "dateLabel": "12/09", "name": "리뷰플레이스", "amount": 9670, "status": "입금 예정 · 10,000P 환급 신청 (3.3% 공제)" },
       { "date": "2026-12-12", "dateLabel": "12/12", "name": "애드포스트", "amount": 17300, "status": "입금 예정" },
       { "date": "2026-12-21", "dateLabel": "12/21", "name": "서울오빠", "amount": 10057, "status": "입금 예정 · 10,400P 환급 신청" },
       { "date": "2026-12-01", "dateLabel": "12/01", "name": "엠도씨 원고료", "amount": 19340, "status": "입금 완료 · 20,000원에서 3.3% 공제" }
@@ -133,6 +134,7 @@
     { "date": "2026-12-07", "dateLabel": "12/07", "title": "체험단 5건 리뷰마감 (셀럽톡·포블로그·파블로 등)", "tone": "campaign" },
     { "date": "2026-12-07", "dateLabel": "12/07", "title": "어도비 스톡 10건 제출 (페이오니아 정산 후)", "tone": "campaign" },
     { "date": "2026-12-09", "dateLabel": "12/09", "title": "포포몬 19,340원 입금", "tone": "money" },
+    { "date": "2026-12-09", "dateLabel": "12/09", "title": "리뷰플레이스 9,670원 입금 (10,000P 환급 신청 완료)", "tone": "money" },
     { "date": "2026-12-12", "dateLabel": "12/12", "title": "애드포스트 17,300원 입금", "tone": "money" },
     { "date": "2026-12-14", "dateLabel": "12/14", "title": "낚시문화공모전 접수 마감 (제출 완료)", "tone": "campaign" },
     { "date": "2026-12-18", "dateLabel": "12/18", "title": "경륜·경정 건전화 공모전 발표 (접수 완료 · 비밀번호 1206)", "tone": "campaign" },
