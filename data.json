@@ -24,7 +24,7 @@
     "label": "12월 목표",
     "month": "2026-12",
     "amount": 5000000,
-    "confirmed": 101017,
+    "confirmed": 110687,
     "confirmedLabel": "12월 입금 확정",
     "payouts": [
       {
@@ -63,9 +63,9 @@
         "id": "settle-2026-12-15-revu",
         "date": "2026-12-15",
         "dateLabel": "12/15",
-        "name": "레뷰 (6,000P)",
-        "amount": 5310,
-        "status": "입금 예정 · 12/03 출금 신청 (수수료·세금 공제)"
+        "name": "레뷰 (16,000P)",
+        "amount": 14980,
+        "status": "입금 예정 · 12/04 합산 출금 신청 (수수료·세금 공제)"
       },
       {
         "id": "settle-2026-12-21-seoulobba",
