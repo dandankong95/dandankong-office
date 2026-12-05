@@ -168,6 +168,26 @@
     '</button>';
   }
 
+  /* ── 미니 웹툴 ── */
+  function miniToolsHtml() {
+    var tools = state.data.miniTools || [];
+    if (!tools.length) return '';
+    var cards = tools.map(function (t) {
+      return '<a class="tool-card t-' + esc(t.tint || 'lavender') + '" href="' + esc(t.url) + '" target="_blank" rel="noopener">' +
+        '<span class="tool-ic">' + esc(t.icon || '✦') + '</span>' +
+        '<span class="tool-main">' +
+          '<span class="tool-name">' + esc(t.name) +
+            (t.badge ? '<em>' + esc(t.badge) + '</em>' : '') + '</span>' +
+          '<span class="tool-desc">' + esc(t.desc || '') + '</span>' +
+        '</span>' +
+        '<span class="tool-go">바로 쓰기 <em>→</em></span>' +
+      '</a>';
+    }).join('');
+    return '<div class="sec-head" style="margin-top:16px"><h2>미니 웹툴 <span class="n">' + tools.length + '</span></h2>' +
+      '<span class="sec-all">눌러서 바로 쓰기</span></div>' +
+      '<div class="tool-list">' + cards + '</div>';
+  }
+
   /* ── 할 일 아이템 ── */
   function itemHtml(it, index) {
     var isDone = !!state.checked[it.id];
@@ -220,6 +240,8 @@
     html += '<div class="sec-head"><h2>채널 <span class="n">' + (d.channels || []).length + '</span></h2>' +
       '<span class="sec-all">카드를 누르면 상세</span></div>';
     html += '<div class="grid2">' + (d.channels || []).map(channelCard).join('') + '</div>';
+
+    html += miniToolsHtml();
 
     html += '<div class="sec-head" style="margin-top:16px">' +
       '<h2>오늘 남은 마감 <span class="n">' + c.left + '</span></h2>' +

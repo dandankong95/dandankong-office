@@ -104,6 +104,18 @@
       }
     ]
   },
+  "miniTools": [
+    {
+      "id": "luck-2027",
+      "icon": "🌙",
+      "name": "2027 정미년 내 재물운 테스트",
+      "desc": "30초 무료 · 2027년 재물운을 문항으로 확인",
+      "url": "https://dandankong95.github.io/dandan-2027-luck/",
+      "badge": "NEW",
+      "tint": "lavender",
+      "note": "12/05 배포 · 인포크링크 맨 위에 연결"
+    }
+  ],
   "today": {
     "date": "2026-12-05",
     "label": "12월 5일 (토)",

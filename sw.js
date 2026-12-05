@@ -1,5 +1,5 @@
 /* 단단콩 월 500 비서실 — 오프라인 캐시 (data.json 은 항상 최신 우선) */
-var CACHE = 'dd-office-v8';
+var CACHE = 'dd-office-v9';
 var SHELL = [
   './',
   './index.html',

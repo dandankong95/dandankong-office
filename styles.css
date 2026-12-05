@@ -696,6 +696,47 @@ img{max-width:100%}
 .step-text{font-size:11px;font-weight:600;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
 .step-text b{color:var(--ink);font-weight:800}
 
+/* ── 미니 웹툴 ── */
+.tool-list{display:grid;gap:9px}
+.tool-card{
+  --ta:#EFE7FF;--tb:#DFD2FF;--tc:#7C55DB;--g1:#B9A2FF;--g2:#9D7BFF;
+  display:flex;align-items:center;gap:10px;min-width:0;
+  border-radius:20px;padding:11px 12px;
+  background:linear-gradient(120deg, rgba(255,255,255,.95), var(--ta));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  text-decoration:none;color:inherit;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.tool-card:active{transform:scale(.98);box-shadow:0 4px 12px rgba(157,123,255,.14)}
+.tool-ic{
+  width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-size:18px;line-height:1;
+  background:linear-gradient(145deg,var(--tb),var(--ta));
+  box-shadow:inset 0 1px 0 #fff;
+}
+.tool-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tool-name{
+  display:flex;align-items:center;gap:5px;min-width:0;
+  font-size:12.4px;font-weight:800;letter-spacing:-.04em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tool-name em{
+  flex:none;font-style:normal;font-size:7.8px;font-weight:900;letter-spacing:.02em;
+  color:#fff;background:linear-gradient(140deg,var(--g1),var(--g2));
+  padding:2px 5px;border-radius:20px;
+}
+.tool-desc{
+  font-size:9.6px;font-weight:600;color:var(--sub);letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tool-go{
+  flex:none;display:flex;align-items:center;gap:3px;
+  font-size:9.6px;font-weight:800;color:var(--tc);letter-spacing:-.03em;
+  background:rgba(255,255,255,.8);padding:6px 9px;border-radius:20px;white-space:nowrap;
+}
+.tool-go em{font-style:normal;font-weight:900}
+
 /* ── 오류 상태 ── */
 .error-card{text-align:center;padding:32px 20px}
 .error-card .emoji{font-size:28px}
