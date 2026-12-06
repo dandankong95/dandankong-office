@@ -144,6 +144,16 @@
       "badge": "NEW",
       "tint": "rose",
       "note": "12/06 배포 · 미니 웹툴 4호"
+    },
+    {
+      "id": "cycle-2026",
+      "icon": "🌙",
+      "name": "달빛 주기수첩",
+      "desc": "생리 예정일·배란·가임기·PMS 달력 + 컨디션 기록",
+      "url": "https://dandankong95.github.io/dandan-cycle/",
+      "badge": "NEW",
+      "tint": "rose",
+      "note": "12/06 배포 · 미니 웹툴 5호"
     }
   ],
   "today": {
