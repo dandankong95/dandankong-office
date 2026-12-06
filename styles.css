@@ -709,6 +709,13 @@ img{max-width:100%}
   transition:transform .16s ease, box-shadow .16s ease;
 }
 .tool-card:active{transform:scale(.98);box-shadow:0 4px 12px rgba(157,123,255,.14)}
+/* 미니 웹툴별 색 (위 .tool-card 기본값보다 뒤에 와야 적용됨) */
+.tool-card.t-rose{--ta:#FFE3EA;--tb:#FFC9D6;--tc:#E4527A;--g1:#FF9FB4;--g2:#FF758F}
+.tool-card.t-lavender{--ta:#EFE7FF;--tb:#DFD2FF;--tc:#7C55DB;--g1:#B9A2FF;--g2:#9D7BFF}
+.tool-card.t-mint{--ta:#E4F9F2;--tb:#C9F1E4;--tc:#2F9E85;--g1:#8ADFCB;--g2:#54C4AA}
+.tool-card.t-peach{--ta:#FFF0E9;--tb:#FFDDCE;--tc:#D8734B;--g1:#FFB79F;--g2:#FF8F6B}
+.tool-card.t-purple{--ta:#F1EAFF;--tb:#E3D8FF;--tc:#7C55DB;--g1:#C4AEFF;--g2:#A183FF}
+.tool-card.t-amber{--ta:#FFF4DE;--tb:#FFE7BD;--tc:#B37B1E;--g1:#FFD08A;--g2:#F2B45C}
 .tool-ic{
   width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;
   font-size:18px;line-height:1;
