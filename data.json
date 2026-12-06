@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "nospend-2026",
+      "icon": "🐷",
+      "name": "무지출 저금통 · 30일 챌린지",
+      "desc": "참은 커피·배달값 원터치 저축 · 도장 달력 · 레벨·뱃지 · 인증 카드",
+      "url": "https://dandankong95.github.io/dandan-nospend/",
+      "badge": "NEW",
+      "tint": "amber",
+      "note": "12/06 배포 · 미니 웹툴 8호"
+    },
+    {
       "id": "pet-care-2026",
       "icon": "🐾",
       "name": "멍냥 케어 수첩",
