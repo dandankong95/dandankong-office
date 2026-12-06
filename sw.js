@@ -1,5 +1,5 @@
 /* 단단콩 월 500 비서실 — 오프라인 캐시 (data.json 은 항상 최신 우선) */
-var CACHE = 'dd-office-v10';
+var CACHE = 'dd-office-v11';
 var SHELL = [
   './',
   './index.html',
@@ -8,6 +8,9 @@ var SHELL = [
   './manifest.json',
   './assets/dandankong-avatar.jpg',
   './assets/dandankong-hero.jpg',
+  './assets/moonlit-rose.png',
+  './assets/fonts/PlayfairDisplay.ttf',
+  './assets/fonts/CormorantGaramond-Italic.ttf',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

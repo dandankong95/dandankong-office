@@ -271,13 +271,26 @@
     return '';
   }
   // 부서 카드 숫자: data.json 값을 그대로 쓰거나(값 고정), 채널·웹툴·목표에서 바로 가져와요.
+  function shortNum(v) {
+    var s = String(v == null ? '' : v);
+    var m = s.match(/([\d,]+)\s*(%|원|종|건|곳|개|명|편|채널)?/);
+    if (!m) return { n: '', u: '', t: s };
+    return { n: m[1], u: m[2] || '', t: m[1] + (m[2] || '') };
+  }
   function metricVal(m) {
     if (!m) return '';
     if (m.value != null) return String(m.value);
+    if (m.pair) {
+      return m.pair.map(function (p) {
+        var q = String(p).split('|');
+        return shortNum(channelRowValue(q[0], q.slice(1).join('|'))).n;
+      }).filter(Boolean).join(' · ');
+    }
     if (m.channel) { var c = channelOf(m.channel); return c ? String(c.count || '') : ''; }
     if (m.row) {
-      var p = String(m.row).split('|');
-      return channelRowValue(p[0], p.slice(1).join('|'));
+      var rp = String(m.row).split('|');
+      var raw = channelRowValue(rp[0], rp.slice(1).join('|'));
+      return m.short === 'num' ? shortNum(raw).t : raw;
     }
     if (m.auto) {
       var g = state.data.goal || {};
@@ -291,29 +304,45 @@
     return '';
   }
 
-  function companyTilesHtml(co) {
-    var g = state.data.goal || {};
-    return '<dl class="tiles">' +
-      '<div class="tile"><dt>부서</dt><dd>' + (co.departments || []).length + '<small>개</small></dd></div>' +
-      '<div class="tile"><dt>직원</dt><dd>2<small>명</small></dd></div>' +
-      '<div class="tile"><dt>12월 목표</dt><dd>' + Math.round((Number(g.amount) || 0) / 10000) + '<small>만</small></dd></div>' +
-      '<div class="tile"><dt>달성</dt><dd class="hot">' + pctLabel(g.confirmed, g.amount) + '</dd></div>' +
-    '</dl>';
+  function pad2(n) { n = Number(n) || 0; return n < 10 ? '0' + n : String(n); }
+  function asOfStamp() {
+    var m = String(state.data.asOf || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m ? m[1] + '. ' + m[2] + '. ' + m[3] + '. ' + m[4] + ':' + m[5] : (state.data.asOfLabel || '');
+  }
+  function orgVal(v) {
+    var s = String(v == null ? '' : v);
+    if (/%$/.test(s)) return esc(s.slice(0, -1)) + '<em>%</em>';
+    return esc(s);
   }
 
-  function deptCardHtml(dp) {
-    var ms = (dp.metrics || []).slice(0, 3).map(function (m) {
-      return '<span class="dm"><em>' + esc(m.label) + '</em><b>' + esc(metricVal(m)) + '</b></span>';
+  // 부서 아이콘 — 모노라인 로즈골드 (id가 바뀌면 data.json 이모지로 대체)
+  var ORG_ICONS = {
+    content: '<svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4.5 2.5L10 14.5z" fill="#B9856E" stroke="none"/></svg>',
+    commerce: '<svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.5H6L5 8Z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></svg>',
+    webapp: '<svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/><circle cx="6.2" cy="6.8" r=".6" fill="#B9856E" stroke="none"/><circle cx="8.6" cy="6.8" r=".6" fill="#B9856E" stroke="none"/></svg>',
+    finance: '<svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V13M9.3 18V9M14.6 18V11M20 18V6"/></svg>',
+    admin: '<svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.6"/><path d="M9 4.5V3.2h6v1.3"/><path d="M8.6 13l2 2 4-4.2"/></svg>'
+  };
+
+  function orgTile(v, unit, label) {
+    return '<div class="ob-tile"><div class="ob-tv">' + esc(v) + (unit ? '<small>' + esc(unit) + '</small>' : '') +
+      '</div><div class="ob-tl">' + esc(label) + '</div></div>';
+  }
+
+  function orgDeptCard(dp, idx, wide) {
+    var ms = (dp.metrics || []);
+    if (!wide) ms = ms.slice(0, 2);
+    var rows = ms.map(function (m) {
+      return '<span class="ob-r"><span>' + esc(m.label) + '</span><b>' + orgVal(metricVal(m)) + '</b></span>';
     }).join('');
-    return '<button class="dept-card t-' + esc(dp.tint || 'lavender') + '" data-dept="' + esc(dp.id) + '" type="button">' +
-      '<span class="dept-top">' +
-        '<span class="dept-ic">' + esc(dp.icon || '•') + '</span>' +
-        '<span class="dept-name">' + esc(dp.name) + '</span>' +
-        '<span class="dept-go">상세 →</span>' +
-      '</span>' +
-      '<span class="dept-tag">' + esc(dp.tagline || '') + '</span>' +
-      (ms ? '<span class="dept-metrics">' + ms + '</span>' : '') +
-      (dp.status ? '<span class="dept-status"><i></i><span>' + esc(dp.status) + '</span></span>' : '') +
+    var foot = dp.foot || dp.status || '';
+    return '<button class="ob-card' + (wide ? ' wide' : '') + '" data-dept="' + esc(dp.id) + '" type="button" aria-label="' + esc(dp.name) + ' 상세 보기">' +
+      '<span class="ob-no">' + pad2(idx + 1) + '</span>' +
+      '<span class="ob-ic">' + (ORG_ICONS[dp.id] || '<span class="ob-emoji">' + esc(dp.icon || '•') + '</span>') + '</span>' +
+      '<span class="ob-card-name">' + esc(dp.name) + '</span>' +
+      '<span class="ob-card-tag">' + esc(dp.tagline || '') + '</span>' +
+      (rows ? '<span class="ob-rows" style="grid-template-columns:repeat(' + (wide ? Math.max(ms.length, 1) : 1) + ',1fr)">' + rows + '</span>' : '') +
+      (foot ? '<span class="ob-card-foot"><i></i>' + esc(foot) + '</span>' : '') +
     '</button>';
   }
 
@@ -323,46 +352,68 @@
     var depts = co.departments || [];
     var ceo = co.ceo || {};
     var chief = co.chief || {};
+    var g = state.data.goal || {};
+    var people = (ceo.name ? 1 : 0) + (chief.name ? 1 : 0);
+    var pctText = pctLabel(g.confirmed, g.amount);
+    var left = Math.max((Number(g.amount) || 0) - (Number(g.confirmed) || 0), 0);
+    var avatar = (state.data.owner && state.data.owner.character) || 'assets/dandankong-avatar.jpg';
     var html = '';
 
-    html += '<section class="co-card">' +
-      '<div class="co-top">' +
-        '<span class="co-seal">🏢</span>' +
-        '<div class="co-id">' +
-          '<p class="co-en">' + esc(co.nameEn || 'DANDANKONG CO.') + '</p>' +
-          '<h2>' + esc(co.name || '단단콩 컴퍼니') + '</h2>' +
-          '<p class="co-sub">' + esc(co.motto || '') + '</p>' +
-        '</div>' +
-      '</div>' +
-      companyTilesHtml(co) +
-    '</section>';
-
-    html += '<div class="org-tree">' +
-      '<button class="org-node ceo" data-org="ceo" type="button">' +
-        '<img class="on-avatar" src="assets/dandankong-avatar.jpg" alt="">' +
-        '<span class="on-main">' +
-          '<span class="on-role">' + esc(ceo.role || 'CEO · 대표이사') + '</span>' +
-          '<span class="on-name">' + esc(ceo.name || '단단콩') + '</span>' +
-          '<span class="on-note">' + esc(ceo.note || '') + '</span>' +
-        '</span>' +
-        (ceo.tag ? '<span class="on-tag">' + esc(ceo.tag) + '</span>' : '') +
-      '</button>' +
-      '<span class="org-link" aria-hidden="true"></span>' +
-      '<button class="org-node chief" data-org="chief" type="button">' +
-        '<span class="on-ic">☁️</span>' +
-        '<span class="on-main">' +
-          '<span class="on-role">' + esc(chief.role || '실무 총괄') + '</span>' +
-          '<span class="on-name">' + esc(chief.name || '구름이') + '</span>' +
-          '<span class="on-note">' + esc(chief.note || '') + '</span>' +
-        '</span>' +
-        (chief.tag ? '<span class="on-tag">' + esc(chief.tag) + '</span>' : '') +
-      '</button>' +
+    html += '<div class="ob-bar">' +
+      '<span class="l"><img src="assets/moonlit-rose.png" alt=""><span>DANDANKONG CO.</span><em>단단콩 컴퍼니</em></span>' +
+      '<span class="r">SEOUL · 2026</span>' +
     '</div>';
 
-    html += '<div class="sec-head"><h2>부서별 현황판 <span class="n">' + depts.length + '</span></h2>' +
-      '<span class="sec-all">카드를 누르면 상세</span></div>';
-    html += '<div class="dept-list">' + depts.map(deptCardHtml).join('') + '</div>';
-    html += '<p class="footnote">' + esc(state.data.asOfNote) + '</p>';
+    html += '<section class="ob-hero">' +
+      '<p class="ob-eyebrow">PERSONAL OFFICE · VOL. 01</p>' +
+      '<h2 class="ob-h1">' + esc(ceo.name || '단단콩') + '<em>Company</em></h2>' +
+      '<p class="ob-motto">' + esc(co.motto || '') + '</p>' +
+      '<span class="ob-chip"><img src="assets/moonlit-rose.png" alt=""><b>MOONLIT</b><span>HOUSE BRAND</span></span>' +
+    '</section>';
+
+    html += '<section class="ob-stats">' +
+      orgTile(pad2(depts.length), '개', '부서') +
+      orgTile(pad2(people), '명', '인원') +
+      orgTile(Math.round((Number(g.amount) || 0) / 10000), '만', '12월 목표') +
+      orgTile(pctText.replace('%', ''), '%', '달성') +
+    '</section>';
+
+    html += '<div class="ob-sec"><p>THE PEOPLE</p><span>대표 1 · 총괄 1</span></div>';
+
+    html += '<section class="ob-lead">' +
+      '<button class="ob-ceo" data-org="ceo" type="button" aria-label="' + esc(ceo.name || '대표') + ' 상세 보기">' +
+        '<span class="ob-pic"><img src="' + esc(avatar) + '" alt="' + esc(ceo.name || '') + '"></span>' +
+        '<span class="ob-who">' +
+          '<span class="ob-ceo-chip">' + esc(ceo.role || 'CEO · 대표이사') + '</span>' +
+          '<span class="ob-ceo-name">' + esc(ceo.name || '단단콩') + '</span>' +
+          '<span class="ob-ceo-note">' + esc(ceo.note || '') + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<span class="ob-divider" aria-hidden="true"></span>' +
+      '<button class="ob-chief" data-org="chief" type="button" aria-label="' + esc(chief.name || '구름이') + ' 상세 보기">' +
+        '<span class="ob-av"><svg viewBox="0 0 24 24" fill="none" stroke="#B9856E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h9.2a3.8 3.8 0 0 0 .5-7.57A5.6 5.6 0 0 0 6.1 10.4 3.8 3.8 0 0 0 7 18Z"/></svg></span>' +
+        '<span class="ob-t"><b>' + esc(chief.name || '구름이') + '</b><em>' + esc(chief.role || '실무 총괄') + '</em>' +
+          '<span>' + esc(chief.note || '') + '</span></span>' +
+        '<span class="ob-badge">CHIEF</span>' +
+      '</button>' +
+    '</section>';
+
+    html += '<div class="ob-sec"><p>DEPARTMENTS</p><span>' + depts.length + '개 부서 현황</span></div>';
+
+    html += '<section class="ob-grid">' + depts.map(function (dp, i) {
+      var wide = depts.length % 2 === 1 && i === depts.length - 1;
+      return orgDeptCard(dp, i, wide);
+    }).join('') + '</section>';
+
+    html += '<section class="ob-quote">' +
+      '<span class="ob-mark">“</span>' +
+      '<p>작은 회사지만, 숫자는 <b>전부 진짜</b>예요.<br>이 조직도는 매일 아침 실제 기록으로 다시 쓰입니다.</p>' +
+      '<span class="ob-sig">Dandankong Co.</span>' +
+    '</section>';
+
+    html += '<p class="ob-foot">' + esc(g.confirmedLabel || '12월 입금 확정') + ' <b>' + money(g.confirmed) + '원</b> · 남은 목표 ' + money(left) + '원<br>' +
+      esc(asOfStamp()) + ' 기준 확인값</p>';
+
     return html;
   }
 
@@ -1002,6 +1053,9 @@
   function setTab(tab) {
     if (!el[tab]) tab = 'home';   // 화면과 스크립트 버전이 잠시 엇갈려도 빈 화면이 되지 않게
     state.tab = tab;
+    document.body.classList.toggle('org-mode', tab === 'org');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', tab === 'org' ? '#F3E6EA' : '#F5EDFF');
     ['home', 'money', 'org', 'todo', 'ledger'].forEach(function (k) {
       var view = el[k];
       var on = k === tab;
