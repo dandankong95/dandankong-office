@@ -15,6 +15,7 @@
     main: document.getElementById('main'),
     home: document.getElementById('view-home'),
     money: document.getElementById('view-money'),
+    org: document.getElementById('view-org'),
     todo: document.getElementById('view-todo'),
     ledger: document.getElementById('view-ledger'),
     toast: document.getElementById('toast'),
@@ -214,12 +215,15 @@
     return rows.join('');
   }
 
-  function nextPillHtml() {
+  function nextPayout() {
     var list = (state.data.goal.payouts || []).slice();
     var today = todayISO();
     var soon = list.filter(function (p) { return String(p.date).slice(0, 10) >= today; })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var p = soon[0] || list[0];
+    return soon[0] || list[0] || null;
+  }
+  function nextPillHtml() {
+    var p = nextPayout();
     if (!p) return '';
     var dd = dday(p.date);
     return '<div class="nextpill">' +
@@ -236,6 +240,7 @@
     var html = '';
     html += heroHtml();
     html += goalHtml();
+    html += companyStripHtml();
 
     html += '<div class="sec-head"><h2>채널 <span class="n">' + (d.channels || []).length + '</span></h2>' +
       '<span class="sec-all">카드를 누르면 상세</span></div>';
@@ -251,6 +256,202 @@
 
     html += '<p class="footnote">' + esc(d.asOfNote) + '</p>';
     el.home.innerHTML = html;
+  }
+
+  /* ── 단단콩 컴퍼니 · 조직도 ── */
+  function channelOf(id) {
+    var list = state.data.channels || [];
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
+    return null;
+  }
+  function channelRowValue(chId, rowName) {
+    var c = channelOf(chId);
+    var rows = (c && c.rows) || [];
+    for (var i = 0; i < rows.length; i++) { if (rows[i].name === rowName) return rows[i].value || ''; }
+    return '';
+  }
+  // 부서 카드 숫자: data.json 값을 그대로 쓰거나(값 고정), 채널·웹툴·목표에서 바로 가져와요.
+  function metricVal(m) {
+    if (!m) return '';
+    if (m.value != null) return String(m.value);
+    if (m.channel) { var c = channelOf(m.channel); return c ? String(c.count || '') : ''; }
+    if (m.row) {
+      var p = String(m.row).split('|');
+      return channelRowValue(p[0], p.slice(1).join('|'));
+    }
+    if (m.auto) {
+      var g = state.data.goal || {};
+      if (m.auto === 'tools') return (state.data.miniTools || []).length + '종';
+      if (m.auto === 'confirmed') return money(g.confirmed) + '원';
+      if (m.auto === 'goalShort') return Math.round((Number(g.amount) || 0) / 10000) + '만';
+      if (m.auto === 'pct') return pctLabel(g.confirmed, g.amount);
+      if (m.auto === 'todayLeft') return counts().left + '건';
+      if (m.auto === 'nextPay') { var np = nextPayout(); return np ? String(np.dateLabel) : ''; }
+    }
+    return '';
+  }
+
+  function companyTilesHtml(co) {
+    var g = state.data.goal || {};
+    return '<dl class="tiles">' +
+      '<div class="tile"><dt>부서</dt><dd>' + (co.departments || []).length + '<small>개</small></dd></div>' +
+      '<div class="tile"><dt>직원</dt><dd>2<small>명</small></dd></div>' +
+      '<div class="tile"><dt>12월 목표</dt><dd>' + Math.round((Number(g.amount) || 0) / 10000) + '<small>만</small></dd></div>' +
+      '<div class="tile"><dt>달성</dt><dd class="hot">' + pctLabel(g.confirmed, g.amount) + '</dd></div>' +
+    '</dl>';
+  }
+
+  function deptCardHtml(dp) {
+    var ms = (dp.metrics || []).slice(0, 3).map(function (m) {
+      return '<span class="dm"><em>' + esc(m.label) + '</em><b>' + esc(metricVal(m)) + '</b></span>';
+    }).join('');
+    return '<button class="dept-card t-' + esc(dp.tint || 'lavender') + '" data-dept="' + esc(dp.id) + '" type="button">' +
+      '<span class="dept-top">' +
+        '<span class="dept-ic">' + esc(dp.icon || '•') + '</span>' +
+        '<span class="dept-name">' + esc(dp.name) + '</span>' +
+        '<span class="dept-go">상세 →</span>' +
+      '</span>' +
+      '<span class="dept-tag">' + esc(dp.tagline || '') + '</span>' +
+      (ms ? '<span class="dept-metrics">' + ms + '</span>' : '') +
+      (dp.status ? '<span class="dept-status"><i></i><span>' + esc(dp.status) + '</span></span>' : '') +
+    '</button>';
+  }
+
+  function orgHtml() {
+    var co = state.data.company;
+    if (!co) return '<p class="footnote">조직도를 준비하고 있어요.</p>';
+    var depts = co.departments || [];
+    var ceo = co.ceo || {};
+    var chief = co.chief || {};
+    var html = '';
+
+    html += '<section class="co-card">' +
+      '<div class="co-top">' +
+        '<span class="co-seal">🏢</span>' +
+        '<div class="co-id">' +
+          '<p class="co-en">' + esc(co.nameEn || 'DANDANKONG CO.') + '</p>' +
+          '<h2>' + esc(co.name || '단단콩 컴퍼니') + '</h2>' +
+          '<p class="co-sub">' + esc(co.motto || '') + '</p>' +
+        '</div>' +
+      '</div>' +
+      companyTilesHtml(co) +
+    '</section>';
+
+    html += '<div class="org-tree">' +
+      '<button class="org-node ceo" data-org="ceo" type="button">' +
+        '<img class="on-avatar" src="assets/dandankong-avatar.jpg" alt="">' +
+        '<span class="on-main">' +
+          '<span class="on-role">' + esc(ceo.role || 'CEO · 대표이사') + '</span>' +
+          '<span class="on-name">' + esc(ceo.name || '단단콩') + '</span>' +
+          '<span class="on-note">' + esc(ceo.note || '') + '</span>' +
+        '</span>' +
+        (ceo.tag ? '<span class="on-tag">' + esc(ceo.tag) + '</span>' : '') +
+      '</button>' +
+      '<span class="org-link" aria-hidden="true"></span>' +
+      '<button class="org-node chief" data-org="chief" type="button">' +
+        '<span class="on-ic">☁️</span>' +
+        '<span class="on-main">' +
+          '<span class="on-role">' + esc(chief.role || '실무 총괄') + '</span>' +
+          '<span class="on-name">' + esc(chief.name || '구름이') + '</span>' +
+          '<span class="on-note">' + esc(chief.note || '') + '</span>' +
+        '</span>' +
+        (chief.tag ? '<span class="on-tag">' + esc(chief.tag) + '</span>' : '') +
+      '</button>' +
+    '</div>';
+
+    html += '<div class="sec-head"><h2>부서별 현황판 <span class="n">' + depts.length + '</span></h2>' +
+      '<span class="sec-all">카드를 누르면 상세</span></div>';
+    html += '<div class="dept-list">' + depts.map(deptCardHtml).join('') + '</div>';
+    html += '<p class="footnote">' + esc(state.data.asOfNote) + '</p>';
+    return html;
+  }
+
+  function renderOrg() {
+    if (!el.org) return;
+    el.org.innerHTML = orgHtml();
+  }
+
+  function companyStripHtml() {
+    var co = state.data.company;
+    if (!co) return '';
+    return '<button class="co-strip" data-goto="org" type="button">' +
+      '<span class="co-strip-ic">🏢</span>' +
+      '<span class="co-strip-t"><b>' + esc(co.name || '단단콩 컴퍼니') + '</b>' +
+        '<span>' + esc(co.nameEn || '') + ' · 부서 ' + (co.departments || []).length + '개 현황판</span></span>' +
+      '<span class="co-strip-go">조직도 <em>→</em></span>' +
+    '</button>';
+  }
+
+  function ceoRows(co) {
+    var g = state.data.goal || {};
+    var c = counts();
+    return [
+      { name: '역할', value: '최종 결재', note: '방향 결정 · 발행과 결제는 대표님이 직접' },
+      { name: '12월 목표', value: money(g.amount) + '원', note: '확정 ' + money(g.confirmed) + '원 · 남은 ' + money(Math.max(g.amount - g.confirmed, 0)) + '원' },
+      { name: '오늘 대표님 몫', value: c.left + '건', note: '남은 마감 ' + c.left + '건 · 완료 ' + c.done + '/' + c.total },
+      { name: '부서', value: (co.departments || []).length + '개', note: '그 아래에서 제가 5개 부서를 동시에 굴려요' }
+    ];
+  }
+
+  function chiefRows(co) {
+    var c = counts();
+    var camp = channelOf('campaign');
+    return [
+      { name: '역할', value: '실무 총괄', note: '5개 부서 동시 운영 · 보고는 여기로' },
+      { name: '운영 중', value: (state.data.miniTools || []).length + ' 웹앱', note: '채널 ' + (state.data.channels || []).length + '개 · 부서 ' + (co.departments || []).length + '개' },
+      { name: '챙기는 마감', value: c.left + '건', note: '오늘 남은 마감 · 체험단 ' + (camp ? camp.count : '-') },
+      { name: '갱신', value: '매일 아침', note: '아침 스캔 뒤 이 판을 최신으로 맞춰요' }
+    ];
+  }
+
+  function openPersonSheet(icon, person, rows, foot) {
+    var body = '<div class="t-lavender">' +
+      '<div class="sheet-head">' +
+        '<span class="sheet-icon">' + icon + '</span>' +
+        '<div><div class="sheet-kicker">' + esc(person.role || '') + '</div>' +
+        '<h3 id="sheetTitle">' + esc(person.name || '') + '</h3></div>' +
+      '</div>' +
+      (person.note ? '<p class="sheet-lead">' + esc(person.note) + '</p>' : '') +
+      rows.map(function (r) {
+        return '<div class="sheet-row">' +
+          '<div class="k"><b>' + esc(r.name) + '</b>' + (r.note ? '<span>' + esc(r.note) + '</span>' : '') + '</div>' +
+          '<div class="v">' + esc(r.value) + '</div>' +
+        '</div>';
+      }).join('') +
+      '<div class="sheet-foot">' + esc(foot) + '</div>' +
+    '</div>' +
+    '<button class="sheet-close" data-close type="button">닫기</button>';
+    showSheet(body);
+  }
+
+  function openOrg(kind, id) {
+    var co = state.data.company;
+    if (!co) return;
+    if (kind === 'ceo') {
+      return openPersonSheet('👑', co.ceo, ceoRows(co), '결재할 일은 여기에 모아 둘게요. 대표님 결정이 필요한 건 바로 올라오게 할게요.');
+    }
+    if (kind === 'chief') {
+      return openPersonSheet('☁️', co.chief, chiefRows(co), '부서 카드를 누르면 그 팀의 상세 현황을 볼 수 있어요.');
+    }
+    var dp = (co.departments || []).filter(function (x) { return x.id === id; })[0];
+    if (!dp) return;
+    var body = '<div class="t-' + esc(dp.tint || 'lavender') + '">' +
+      '<div class="sheet-head">' +
+        '<span class="sheet-icon">' + esc(dp.icon || '•') + '</span>' +
+        '<div><div class="sheet-kicker">' + esc(co.name || '') + ' · ' + esc(dp.tagline || '') + '</div>' +
+        '<h3 id="sheetTitle">' + esc(dp.detailTitle || dp.name) + '</h3></div>' +
+      '</div>' +
+      (dp.detailLead ? '<p class="sheet-lead">' + esc(dp.detailLead) + '</p>' : '') +
+      (dp.rows || []).map(function (r) {
+        return '<div class="sheet-row">' +
+          '<div class="k"><b>' + esc(r.name) + '</b>' + (r.note ? '<span>' + esc(r.note) + '</span>' : '') + '</div>' +
+          '<div class="v">' + esc(r.value) + '</div>' +
+        '</div>';
+      }).join('') +
+      (dp.footnote ? '<div class="sheet-foot">' + esc(dp.footnote) + '</div>' : '') +
+    '</div>' +
+    '<button class="sheet-close" data-close type="button">닫기</button>';
+    showSheet(body);
   }
 
   /* ── 수익·정산 ── */
@@ -801,7 +1002,7 @@
   function setTab(tab) {
     if (!el[tab]) tab = 'home';   // 화면과 스크립트 버전이 잠시 엇갈려도 빈 화면이 되지 않게
     state.tab = tab;
-    ['home', 'money', 'todo', 'ledger'].forEach(function (k) {
+    ['home', 'money', 'org', 'todo', 'ledger'].forEach(function (k) {
       var view = el[k];
       var on = k === tab;
       view.hidden = !on;
@@ -818,6 +1019,7 @@
     state.checked = loadChecks(state.data.today.date);
     renderHome();
     renderMoney();
+    renderOrg();
     renderTodo();
     try { ldSyncSettlements(true); } catch (e) { console.error('ledger sync', e); }
     try { renderLedger(); } catch (e) { console.error('ledger render', e); }
@@ -826,13 +1028,15 @@
 
   /* ── 이벤트 ── */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-tab],[data-goto],[data-channel],[data-close],[data-todo],[data-ld],[data-ld-type],[data-ld-nav],[data-ld-today],[data-ld-del]') : null;
+    var t = e.target.closest ? e.target.closest('[data-tab],[data-goto],[data-channel],[data-org],[data-dept],[data-close],[data-todo],[data-ld],[data-ld-type],[data-ld-nav],[data-ld-today],[data-ld-del]') : null;
     if (!t) return;
 
     if (t.hasAttribute('data-tab')) { setTab(t.getAttribute('data-tab')); return; }
     if (t.hasAttribute('data-goto')) { setTab(t.getAttribute('data-goto')); return; }
     if (t.hasAttribute('data-close')) { closeSheet(); return; }
     if (t.hasAttribute('data-channel')) { openChannel(t.getAttribute('data-channel')); return; }
+    if (t.hasAttribute('data-org')) { openOrg(t.getAttribute('data-org')); return; }
+    if (t.hasAttribute('data-dept')) { openOrg('dept', t.getAttribute('data-dept')); return; }
     if (t.hasAttribute('data-ld-nav')) { ldMove(Number(t.getAttribute('data-ld-nav')) || 0); return; }
     if (t.hasAttribute('data-ld-today')) { state.ledger.month = todayISO().slice(0, 7); renderLedger(); return; }
     if (t.hasAttribute('data-ld-del')) { ldDelete(t.getAttribute('data-ld-del')); return; }

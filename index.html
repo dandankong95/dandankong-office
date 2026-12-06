@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <div class="app">
@@ -44,6 +44,7 @@
   <main id="main" class="main">
     <section class="view" id="view-home" data-view="home" aria-label="홈"></section>
     <section class="view" id="view-money" data-view="money" aria-label="수익·정산" hidden></section>
+    <section class="view" id="view-org" data-view="org" aria-label="단단콩 컴퍼니 조직도" hidden></section>
     <section class="view" id="view-todo" data-view="todo" aria-label="할 일·마감" hidden></section>
     <section class="view" id="view-ledger" data-view="ledger" aria-label="가계부" hidden></section>
   </main>
@@ -56,6 +57,10 @@
     <button class="tab" id="tab-money" data-tab="money" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="6.4" width="17.2" height="12.2" rx="3.4"/><path d="M3.4 10.4h17.2"/><path d="M15.6 14.6h1.9"/></svg>
       <span>수익·정산</span>
+    </button>
+    <button class="tab" id="tab-org" data-tab="org" type="button" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 20.4V7.2l7.4-3.6 7.4 3.6v13.2"/><path d="M2.8 20.4h18.4"/><path d="M9.6 20.4v-4.8h4.8v4.8"/><path d="M9.2 9.6h1.5M13.3 9.6h1.5M9.2 12.6h1.5M13.3 12.6h1.5"/></svg>
+      <span>조직도</span>
     </button>
     <button class="tab" id="tab-todo" data-tab="todo" type="button" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="m8.4 12.2 2.5 2.5 4.7-5.1"/></svg>
@@ -75,6 +80,6 @@
     <div id="sheetBody"></div>
   </div>
 </div>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
