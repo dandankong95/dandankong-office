@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "what-to-eat-2026",
+      "icon": "🍽️",
+      "name": "오늘 뭐 먹지? 메뉴 룰렛 · 냉장고 파먹기",
+      "desc": "한식·중식·일식·양식·야식·초간단 필터 룰렛 · 1인분 칼로리·예산·추천 반찬 · 재료 27종으로 3분 레시피 · 스토리 카드",
+      "url": "https://dandankong95.github.io/dandan-what-to-eat/",
+      "badge": "NEW",
+      "tint": "peach",
+      "note": "12/06 배포 · 미니 웹툴 11호"
+    },
+    {
       "id": "spend-mbti-2026",
       "icon": "🧠",
       "name": "내 소비 MBTI 테스트",
