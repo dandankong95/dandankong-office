@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "spend-mbti-2026",
+      "icon": "🧠",
+      "name": "내 소비 MBTI 테스트",
+      "desc": "12문항 소비 성향 16유형 · 강점·약점 · 환상의 짝꿍 · 2027 돈 모으는 처방전 · 스토리 카드",
+      "url": "https://dandankong95.github.io/dandan-spend-mbti/",
+      "badge": "NEW",
+      "tint": "lavender",
+      "note": "12/06 배포 · 미니 웹툴 10호"
+    },
+    {
       "id": "vanity-2026",
       "icon": "💄",
       "name": "화장대 유통기한 수첩 · 피부타입 체크",
