@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "pet-care-2026",
+      "icon": "🐾",
+      "name": "멍냥 케어 수첩",
+      "desc": "산책 타이머·사료·배변·체중·예방접종 D-day + 1080 스토리 카드",
+      "url": "https://dandankong95.github.io/dandan-pet-care/",
+      "badge": "NEW",
+      "tint": "mint",
+      "note": "12/06 배포 · 미니 웹툴 7호"
+    },
+    {
       "id": "luck-2027",
       "icon": "🌙",
       "name": "2027 정미년 내 재물운 테스트",
