@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "vanity-2026",
+      "icon": "💄",
+      "name": "화장대 유통기한 수첩 · 피부타입 체크",
+      "desc": "개봉 후 사용기한(PAO) 자동 계산 · D-day 임박 배지 · 5문항 피부타입 · 스토리 카드",
+      "url": "https://dandankong95.github.io/dandan-vanity/",
+      "badge": "NEW",
+      "tint": "rose",
+      "note": "12/06 배포 · 미니 웹툴 9호"
+    },
+    {
       "id": "nospend-2026",
       "icon": "🐷",
       "name": "무지출 저금통 · 30일 챌린지",
