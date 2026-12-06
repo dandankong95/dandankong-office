@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "asOf": "2026-12-06",
   "asOfLabel": "12월 6일 일요일",
-  "asOfNote": "이 화면의 숫자는 2026-12-06 12:55 기준 실제 확인값이에요.",
+  "asOfNote": "이 화면의 숫자는 2026-12-06 15:20 기준 실제 확인값이에요.",
   "owner": {
     "name": "단단콩",
     "appName": "단단콩 월 500",
@@ -124,6 +124,16 @@
       "badge": "NEW",
       "tint": "peach",
       "note": "12/06 배포 · 미니 웹툴 2호"
+    },
+    {
+      "id": "support-check-2026",
+      "icon": "🏠",
+      "name": "자취·생활 지원금 체크기 & 꿀템 계산기",
+      "desc": "내 조건으로 지원금 9종 후보 + 단가·고정비·꿀템 본전 계산",
+      "url": "https://dandankong95.github.io/dandan-support/",
+      "badge": "NEW",
+      "tint": "mint",
+      "note": "12/06 배포 · 미니 웹툴 3호"
     }
   ],
   "today": {
