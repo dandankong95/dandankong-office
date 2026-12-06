@@ -154,6 +154,16 @@
       "badge": "NEW",
       "tint": "rose",
       "note": "12/06 배포 · 미니 웹툴 5호"
+    },
+    {
+      "id": "baby-log-2026",
+      "icon": "🍼",
+      "name": "첫해 아기수첩",
+      "desc": "수유·수면·기저귀 원터치 · 백일·첫돌 D-day",
+      "url": "https://dandankong95.github.io/dandan-baby-log/",
+      "badge": "NEW",
+      "tint": "amber",
+      "note": "12/06 배포 · 미니 웹툴 6호"
     }
   ],
   "today": {
