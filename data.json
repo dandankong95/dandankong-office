@@ -134,6 +134,16 @@
       "badge": "NEW",
       "tint": "mint",
       "note": "12/06 배포 · 미니 웹툴 3호"
+    },
+    {
+      "id": "couple-app-2026",
+      "icon": "💗",
+      "name": "커플 문답·디데이·데이트 빙고",
+      "desc": "사귄 날로 100일·기념일 자동 계산 + 커플 질문 50선 + 빙고",
+      "url": "https://dandankong95.github.io/dandan-couple-app/",
+      "badge": "NEW",
+      "tint": "rose",
+      "note": "12/06 배포 · 미니 웹툴 4호"
     }
   ],
   "today": {
