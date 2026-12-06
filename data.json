@@ -114,6 +114,16 @@
       "badge": "NEW",
       "tint": "lavender",
       "note": "12/05 배포 · 인포크링크 맨 위에 연결"
+    },
+    {
+      "id": "money-calc-2026",
+      "icon": "🧮",
+      "name": "2026 연말정산 카드 25% 계산기",
+      "desc": "카드 황금비율 + 월급 실수령액 · 12월 전략까지",
+      "url": "https://dandankong95.github.io/dandan-money-calc/",
+      "badge": "NEW",
+      "tint": "peach",
+      "note": "12/06 배포 · 미니 웹툴 2호"
     }
   ],
   "today": {
