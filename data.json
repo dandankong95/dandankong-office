@@ -106,6 +106,16 @@
   },
   "miniTools": [
     {
+      "id": "house-check-2026",
+      "icon": "🏡",
+      "name": "자취방 이사·사기 체크 & 복비 계산기",
+      "desc": "법정 상한 복비(중개보수) 계산 · 전월세 사기 체크 52개 · 계약서 특약 5종 · 방 보기·이사 준비 리포트 카드",
+      "url": "https://dandankong95.github.io/dandan-house-check/",
+      "badge": "NEW",
+      "tint": "amber",
+      "note": "12/06 배포 · 미니 웹툴 12호"
+    },
+    {
       "id": "what-to-eat-2026",
       "icon": "🍽️",
       "name": "오늘 뭐 먹지? 메뉴 룰렛 · 냉장고 파먹기",
