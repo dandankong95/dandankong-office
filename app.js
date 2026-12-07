@@ -713,6 +713,7 @@
     return (d.getMonth() + 1) + '/' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
   }
   // 고정 id 로 맞추기만 해요 — 지운 항목(ldStore.deleted)은 다시 담지 않아요.
+  // data.json 에서 사라진 정산(자동 행)은 같이 정리해서 같은 입금이 두 번 잡히지 않게 해요.
   function ldSyncSettlements(silent) {
     if (!state.ledger) return 0;
     if (!state.data) {
@@ -754,13 +755,23 @@
       });
       added++;
     });
+    var live = {};
+    list.forEach(function (s) { live[s.id] = 1; });
+    var removed = 0;
+    state.ledger.entries = state.ledger.entries.filter(function (e) {
+      if (e.src !== 'settle' || !/^settle-/.test(String(e.id))) return true;
+      if (live[e.id]) return true;
+      removed++;
+      return false;
+    });
     ldStore.syncedAt = Date.now();
     ldSave();
-    if (added || updated) renderLedger();
+    if (added || updated || removed) renderLedger();
     if (!silent) {
       var msg = [];
       if (added) msg.push(added + '건 추가');
       if (updated) msg.push(updated + '건 갱신');
+      if (removed) msg.push(removed + '건 정리');
       toast(msg.length ? '정산 내역 ' + msg.join(' · ') + ' 완료' : (skipped === list.length ? '지워 둔 정산만 있어서 그대로 뒀어요' : '정산 내역이 이미 최신이에요'));
     }
     return added + updated;
