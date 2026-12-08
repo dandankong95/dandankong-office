@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "asOf": "2026-12-08T16:52:00+09:00",
   "asOfLabel": "12월 8일 화요일",
-  "asOfNote": "이 화면의 숫자는 2026-12-08 16:52 기준 확인값이에요. (파블로 젖산 마그네슘 발행·파블로 리뷰 등록·리뷰플로우 완료 · 스마트스토어 3건 판매중 · 크몽 판매중 13건 · 미니 웹툴 17호)",
+  "asOfNote": "이 화면의 숫자는 2026-12-08 16:52 기준 확인값이에요. (파블로 젖산 마그네슘 발행·파블로 리뷰 등록·리뷰플로우 완료 · 스마트스토어 3건 판매중 · 크몽 판매중 13건 · 미니 웹툴 18호(영문 Moonlit Minimalist))",
   "owner": {
     "name": "단단콩",
     "appName": "단단콩 월 500",
@@ -431,6 +431,16 @@
     ]
   },
   "miniTools": [
+    {
+      "id": "global-2026",
+      "icon": "🌍",
+      "name": "Moonlit Minimalist · 영문 미니 사이트",
+      "desc": "해외 유입용 영문 무료 툴킷 — 30초 소비 성향 테스트 7문항(Cozy Minimalist·Aesthetic Collector·Intentional Saver·Impulse Dreamer 4유형, 결과 카드 4색 게이지·복사·공유·2026 무지출 팁) + 인스타·틱톡·X·유튜브 쇼츠 캡션 글자수·단어·해시태그·@멘션 카운터와 줄바꿈 클리너(전부 브라우저에서만 처리) · 상단 달빛 카드 히어로 · 하단에 쇼룸·타로·툴·픽·룩북 연결",
+      "url": "https://dandankong95.github.io/dandan-global/",
+      "badge": "NEW",
+      "tint": "lavender",
+      "note": "12/08 배포 · 미니 웹툴 18호"
+    },
     {
       "id": "lookbook-2026",
       "icon": "🎀",
