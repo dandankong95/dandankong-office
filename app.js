@@ -1022,7 +1022,9 @@
         (c.rows || []).map(function (r) {
           return '<div class="sheet-row">' +
             '<div class="k"><b>' + esc(r.name) + '</b>' + (r.note ? '<span>' + esc(r.note) + '</span>' : '') + '</div>' +
-            '<div class="v">' + esc(r.value) + '</div>' +
+            (r.href
+              ? '<a class="v sheet-link" href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.value) + ' <em>↗</em></a>'
+              : '<div class="v">' + esc(r.value) + '</div>') +
           '</div>';
         }).join('') +
         (c.footnote ? '<div class="sheet-foot">' + esc(c.footnote) + '</div>' : '') +

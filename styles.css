@@ -673,6 +673,9 @@ img{max-width:100%}
 .sheet-row .k b{display:block;font-size:11.8px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .sheet-row .k span{display:block;font-size:9.4px;font-weight:600;color:var(--sub);margin-top:2px;letter-spacing:-.02em;line-height:1.45}
 .sheet-row .v{font-size:11px;font-weight:800;color:var(--tc);white-space:nowrap;text-align:right;letter-spacing:-.02em}
+.sheet-row a.v.sheet-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;-webkit-text-decoration-color:rgba(0,0,0,.18);text-decoration-color:rgba(0,0,0,.18)}
+.sheet-row a.v.sheet-link:active{opacity:.7}
+.sheet-row a.v.sheet-link em{font-style:normal;opacity:.65;font-size:10px}
 .sheet-foot{
   font-size:9.8px;font-weight:600;color:var(--ink2);line-height:1.6;letter-spacing:-.02em;
   background:rgba(157,123,255,.08);border-radius:14px;padding:11px 13px;margin-top:12px;
